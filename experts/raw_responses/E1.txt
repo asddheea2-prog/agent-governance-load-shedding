@@ -1,0 +1,9 @@
+EXPERT-SURVEY v2
+role=مهندس تشغيل وسيطرة; years=5-10; sector=control; name=
+R1: C1=L C2=N C3=L C4=H
+R2: C1=L C2=L C3=H C4=VH
+R3: C1=N C2=L C3=L C4=L
+R4: C1=N C2=L C3=H C4=H
+W: C1=3 C2=5 C3=3 C4=5
+bounds=agree; note=
+comment=

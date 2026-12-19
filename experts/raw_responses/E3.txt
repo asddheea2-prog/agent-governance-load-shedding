@@ -1,0 +1,10 @@
+EXPERT-SURVEY v3
+role=مدير قسم أو شعبة; years=5-10; sector=transmission; name=
+R1: C1=VH C2=L C3=H C4=H
+R2: C1=L C2=N C3=L C4=H
+R3: C1=L C2=N C3=L C4=H
+R4: C1=L C2=N C3=N C4=L
+W: C1=4 C2=5 C3=4 C4=3
+bounds=agree; note=
+comment=
+check=ok

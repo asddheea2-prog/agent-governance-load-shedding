@@ -1,0 +1,10 @@
+EXPERT-SURVEY v3
+role=مهندس صيانة; years=11-20; sector=control; name=
+R1: C1=VH C2=N C3=H C4=H
+R2: C1=H C2=N C3=L C4=H
+R3: C1=L C2=N C3=L C4=L
+R4: C1=L C2=N C3=L C4=L
+W: C1=4 C2=4 C3=5 C4=4
+bounds=agree; note=
+comment=
+check=ok
