@@ -1,0 +1,7 @@
+Reproduce the tables of Section 4 from the cached agent outputs (no LLM needed, about 6 minutes):
+
+python run_experiments.py --agent mock --tag llm_run --n-scen 500 --n-ood 100 --seeds 0 1 2 --pool-splits 20 --fast --delta 0.10 --experts experts/expert_opinions.csv --weights 0.2402 0.2806 0.2598 0.2194 --out results_paper
+
+("--agent mock" only skips the model server: the cached LLM proposals in data/ are loaded.)
+Stress test (Table 4.8): add --train-frac 0.5 (0.25, 0.1) and/or --cal-frac 0.33 (0.15) with --pool-splits 10.
+experts/raw_responses: the questionnaire answers; E1 (old wording) failed the consistency check and is excluded; E2-E4 form expert_opinions.csv.
