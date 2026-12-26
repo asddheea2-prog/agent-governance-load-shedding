@@ -142,6 +142,16 @@ def run_seed(cfg, seed, df, lam_class, args, out):
     a, b = int(cfg.frac_train * n), int((cfg.frac_train + cfg.frac_cal / 2) * n)
     c = int((cfg.frac_train + cfg.frac_cal) * n)
     tr, calA, calB, te = ind[:a].copy(), ind[a:b].copy(), ind[b:c].copy(), ind[c:].copy()
+    if getattr(args, "stratify", False):           # rare correct proposals: same share of each label in every set
+        parts = {k: [] for k in ("tr", "calA", "calB", "te")}
+        for _, g in ind.groupby("y"):
+            g = g.reset_index(drop=True); m = len(g)
+            ga, gb = int(cfg.frac_train * m), int((cfg.frac_train + cfg.frac_cal / 2) * m)
+            gc = int((cfg.frac_train + cfg.frac_cal) * m)
+            for k, sl in zip(parts, (slice(0, ga), slice(ga, gb), slice(gb, gc), slice(gc, m))):
+                parts[k].append(g.iloc[sl])
+        tr, calA, calB, te = (pd.concat(parts[k]).sample(frac=1, random_state=seed).reset_index(drop=True)
+                              for k in ("tr", "calA", "calB", "te"))
     # stress test (data scarcity): keep only part of the training and calibration sets
     if getattr(args, "train_frac", 1.0) < 1.0:
         tr = tr.iloc[:max(20, int(len(tr) * args.train_frac))].copy()
@@ -323,6 +333,7 @@ def main():
                     help="criterion weights C1..C4 elicited from the panel (default: equal)")
     ap.add_argument("--train-frac", type=float, default=1.0, help="stress test: share of the training set kept")
     ap.add_argument("--cal-frac", type=float, default=1.0, help="stress test: share of the calibration sets kept")
+    ap.add_argument("--stratify", action="store_true", help="split each label separately (for an agent with few correct proposals)")
     ap.add_argument("--pool-splits", type=int, default=0,
                     help="pool the records of all --seeds and evaluate on this many repeated random splits")
     ap.add_argument("--k", type=int, default=None, help="agent answers per scenario (default 5)")
@@ -332,7 +343,7 @@ def main():
     ap.add_argument("--out", default="results")
     args = ap.parse_args()
 
-    print("code version 2026-12-19 (paper analysis: pooled splits, expert weights, stress test)")
+    print("code version 2026-12-14h (progress every 8 scenarios with time left)")
     cfg = Config()
     if args.n_scen: cfg = replace(cfg, n_scenarios=args.n_scen)
     if args.weights: cfg = replace(cfg, criterion_weights=tuple(args.weights))

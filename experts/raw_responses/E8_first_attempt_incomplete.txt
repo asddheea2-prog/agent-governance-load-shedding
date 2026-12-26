@@ -1,0 +1,10 @@
+EXPERT-SURVEY v33
+role=أخرى; years=>20; sector=other; name=
+R1: C1=H C2=H C3=L C4=
+R2: C1=H C2=H C3=H C4=H
+R3: C1= C2=L C3=H C4=
+R4: C1=L C2=N C3=L C4=N
+W: C1=5 C2=5 C3=5 C4=4
+bounds=agree; note=
+comment=
+check=ok
